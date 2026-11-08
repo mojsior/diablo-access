@@ -18,11 +18,14 @@
 #include "engine/render/clx_render.hpp"
 #include "engine/render/text_render.hpp"
 #include "game_mode.hpp"
+#include "inv_iterators.hpp"
 #include "missiles.h"
 #include "panels/spell_icons.hpp"
+#include "panels/spell_list.hpp"
 #include "panels/ui_panels.hpp"
 #include "player.h"
 #include "tables/spelldat.h"
+#include "utils/algorithm/container.hpp"
 #include "utils/language.h"
 #include "utils/status_macros.hpp"
 
@@ -99,6 +102,62 @@ SpellType GetSBookTrans(SpellID ii, bool townok)
 	}
 
 	return st;
+}
+
+/** Short description of a spell's effect for screen reader output; the game data has no such text. */
+std::string_view GetSpellDescriptionText(SpellID spell)
+{
+	switch (spell) {
+	case SpellID::Firebolt: return _("Fires a bolt of fire at the target.");
+	case SpellID::Healing: return _("Restores your life.");
+	case SpellID::Lightning: return _("Fires a bolt of lightning toward the target.");
+	case SpellID::Flash: return _("Releases a burst of energy that damages enemies around you.");
+	case SpellID::Identify: return _("Reveals the properties of an unidentified item.");
+	case SpellID::FireWall: return _("Creates a wall of fire at the target location.");
+	case SpellID::TownPortal: return _("Opens a portal back to town.");
+	case SpellID::StoneCurse: return _("Turns a monster to stone for a short time.");
+	case SpellID::Infravision: return _("Lets you see monsters through walls and darkness for a while.");
+	case SpellID::Phasing: return _("Teleports you a short distance in a random direction.");
+	case SpellID::ManaShield: return _("Damage you take drains mana instead of life.");
+	case SpellID::Fireball: return _("Fires a ball of fire that explodes on impact and damages nearby enemies.");
+	case SpellID::Guardian: return _("Summons a stationary guardian that shoots fire at nearby enemies.");
+	case SpellID::ChainLightning: return _("Fires lightning at the target and at other nearby enemies.");
+	case SpellID::FlameWave: return _("Sends a wave of fire rolling toward the target.");
+	case SpellID::Nova: return _("Releases lightning in all directions around you.");
+	case SpellID::Inferno: return _("Breathes a stream of fire at enemies in front of you.");
+	case SpellID::Golem: return _("Summons a golem that fights at your side.");
+	case SpellID::Rage: return _("Temporarily increases your strength, dexterity and vitality, then weakens you when it ends.");
+	case SpellID::Teleport: return _("Instantly moves you to the target location.");
+	case SpellID::Apocalypse: return _("Strikes all enemies in a large area around you.");
+	case SpellID::Etherealize: return _("Protects you from melee attacks and arrows for a short time.");
+	case SpellID::ItemRepair: return _("Repairs an item, lowering its maximum durability.");
+	case SpellID::StaffRecharge: return _("Recharges a staff, lowering its maximum charges.");
+	case SpellID::TrapDisarm: return _("Disarms a trap on a door or chest.");
+	case SpellID::Elemental: return _("Summons a fire elemental that seeks out an enemy and explodes.");
+	case SpellID::ChargedBolt: return _("Releases erratic sparks of lightning toward the target.");
+	case SpellID::HolyBolt: return _("Fires a holy bolt that damages only undead.");
+	case SpellID::Resurrect: return _("Brings a dead player back to life.");
+	case SpellID::Telekinesis: return _("Lets you pick up items and use objects from a distance.");
+	case SpellID::HealOther: return _("Restores another player's life.");
+	case SpellID::BloodStar: return _("Fires a star of blood at the target.");
+	case SpellID::BoneSpirit: return _("Sends a spirit that removes a third of the target's life.");
+	case SpellID::Mana: return _("Restores some of your mana.");
+	case SpellID::Magi: return _("Fully restores your mana.");
+	case SpellID::Jester: return _("Produces a random spell effect.");
+	case SpellID::LightningWall: return _("Creates a wall of lightning at the target location.");
+	case SpellID::Immolation: return _("Releases fire in all directions around you.");
+	case SpellID::Warp: return _("Teleports you to the nearest stairs or exit.");
+	case SpellID::Reflect: return _("Reflects part of the melee damage you take back at attackers.");
+	case SpellID::Berserk: return _("Drives a monster mad, making it attack other monsters.");
+	case SpellID::RingOfFire: return _("Surrounds you with a ring of fire.");
+	case SpellID::Search: return _("Marks items on the map for a while.");
+	case SpellID::RuneOfFire: return _("Places a rune on the ground that releases fire when an enemy steps on it.");
+	case SpellID::RuneOfLight: return _("Places a rune on the ground that releases lightning when an enemy steps on it.");
+	case SpellID::RuneOfNova: return _("Places a rune on the ground that releases lightning in all directions when an enemy steps on it.");
+	case SpellID::RuneOfImmolation: return _("Places a rune on the ground that releases fire in all directions when an enemy steps on it.");
+	case SpellID::RuneOfStone: return _("Places a rune on the ground that turns an enemy to stone when it steps on it.");
+	default: return {};
+	}
 }
 
 StringOrView GetSpellPowerText(SpellID spell, int spellLevel)
@@ -233,6 +292,54 @@ void CheckSBook()
 		}
 		SpellbookTab = hitColumn / buttonWidth;
 	}
+}
+
+std::string GetSpellSpeechText(const Player &player, SpellID spell, SpellType type)
+{
+	std::string text { pgettext("spell", GetSpellData(spell).sNameText) };
+	const auto append = [&text](std::string_view part) {
+		if (part.empty())
+			return;
+		text += ", ";
+		text += part;
+	};
+
+	switch (type) {
+	case SpellType::Skill:
+		append(_("Skill"));
+		break;
+	case SpellType::Spell: {
+		append(_("Spell"));
+		const int level = player.GetSpellLevel(spell);
+		if (level == 0) {
+			append(_("Spell Level 0 - Unusable"));
+			break;
+		}
+		append(fmt::format(fmt::runtime(_("Spell Level {:d}")), level));
+		append(fmt::format(fmt::runtime(pgettext("spellbook", "Mana: {:d}")), GetManaAmount(player, spell) >> 6));
+		append(GetSpellPowerText(spell, level).str());
+	} break;
+	case SpellType::Scroll: {
+		append(_("Scroll"));
+		const int scrolls = c_count_if(InventoryAndBeltPlayerItemsRange { player }, [spell](const Item &item) {
+			return item.isScrollOf(spell);
+		});
+		append(fmt::format(fmt::runtime(ngettext("{:d} Scroll", "{:d} Scrolls", scrolls)), scrolls));
+	} break;
+	case SpellType::Charges: {
+		append(_("Staff"));
+		const int charges = player.InvBody[INVLOC_HAND_LEFT]._iCharges;
+		append(fmt::format(fmt::runtime(ngettext("{:d} Charge", "{:d} Charges", charges)), charges));
+	} break;
+	case SpellType::Invalid:
+		break;
+	}
+
+	if (const std::optional<std::string_view> hotkey = GetSpellHotkeyName(spell, type); hotkey) {
+		append(fmt::format(fmt::runtime(_("Spell Hotkey {:s}")), *hotkey));
+	}
+	append(GetSpellDescriptionText(spell));
+	return text;
 }
 
 std::vector<SpellID> GetSpellBookAvailableSpells(int tab, const Player &player)

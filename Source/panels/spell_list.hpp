@@ -1,6 +1,8 @@
 #pragma once
 
 #include <cstddef>
+#include <optional>
+#include <string_view>
 #include <vector>
 
 #include "engine/point.hpp"
@@ -27,6 +29,8 @@ void SetSpell();
 void SetSpeedSpell(size_t slot);
 bool IsValidSpeedSpell(size_t slot);
 void ToggleSpell(size_t slot);
+/** @return the full name of the key bound to the spell, if it has a hotkey. */
+std::optional<std::string_view> GetSpellHotkeyName(SpellID spellId, SpellType spellType);
 
 /**
  * Draws the "Speed Book": the rows of known spells for quick-setting a spell that

@@ -83,6 +83,11 @@ std::optional<std::string_view> GetHotkeyName(SpellID spellId, SpellType spellTy
 
 } // namespace
 
+std::optional<std::string_view> GetSpellHotkeyName(SpellID spellId, SpellType spellType)
+{
+	return GetHotkeyName(spellId, spellType);
+}
+
 void DrawSpell(const Surface &out)
 {
 	const Player &myPlayer = *MyPlayer;

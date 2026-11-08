@@ -4864,6 +4864,150 @@ msgstr "czat"
 msgid "mute"
 msgstr "cisza"
 
+msgid "Fires a bolt of fire at the target."
+msgstr "Wystrzeliwuje ognisty pocisk w cel."
+
+msgid "Restores your life."
+msgstr "Przywraca ci życie."
+
+msgid "Fires a bolt of lightning toward the target."
+msgstr "Wystrzeliwuje błyskawicę w stronę celu."
+
+msgid "Releases a burst of energy that damages enemies around you."
+msgstr "Uwalnia falę energii raniącą wrogów wokół ciebie."
+
+msgid "Reveals the properties of an unidentified item."
+msgstr "Ujawnia właściwości niezidentyfikowanego przedmiotu."
+
+msgid "Creates a wall of fire at the target location."
+msgstr "Tworzy ścianę ognia we wskazanym miejscu."
+
+msgid "Opens a portal back to town."
+msgstr "Otwiera portal prowadzący do miasta."
+
+msgid "Turns a monster to stone for a short time."
+msgstr "Na krótki czas zamienia potwora w kamień."
+
+msgid "Lets you see monsters through walls and darkness for a while."
+msgstr "Przez pewien czas pozwala widzieć potwory przez ściany i w ciemności."
+
+msgid "Teleports you a short distance in a random direction."
+msgstr "Przenosi cię na niewielką odległość w losowym kierunku."
+
+msgid "Damage you take drains mana instead of life."
+msgstr "Otrzymywane obrażenia zużywają manę zamiast życia."
+
+msgid "Fires a ball of fire that explodes on impact and damages nearby enemies."
+msgstr "Wystrzeliwuje kulę ognia, która wybucha przy trafieniu i rani pobliskich wrogów."
+
+msgid "Summons a stationary guardian that shoots fire at nearby enemies."
+msgstr "Przywołuje nieruchomego strażnika, który strzela ogniem w pobliskich wrogów."
+
+msgid "Fires lightning at the target and at other nearby enemies."
+msgstr "Razi błyskawicami cel i innych pobliskich wrogów."
+
+msgid "Sends a wave of fire rolling toward the target."
+msgstr "Wysyła falę ognia w stronę celu."
+
+msgid "Releases lightning in all directions around you."
+msgstr "Uwalnia błyskawice we wszystkich kierunkach wokół ciebie."
+
+msgid "Breathes a stream of fire at enemies in front of you."
+msgstr "Zieje strumieniem ognia w stronę wrogów przed tobą."
+
+msgid "Summons a golem that fights at your side."
+msgstr "Przywołuje golema, który walczy u twojego boku."
+
+msgid "Temporarily increases your strength, dexterity and vitality, then weakens you when it ends."
+msgstr "Na pewien czas zwiększa siłę, zręczność i witalność, a po zakończeniu osłabia."
+
+msgid "Instantly moves you to the target location."
+msgstr "Natychmiast przenosi cię we wskazane miejsce."
+
+msgid "Strikes all enemies in a large area around you."
+msgstr "Razi wszystkich wrogów na dużym obszarze wokół ciebie."
+
+msgid "Protects you from melee attacks and arrows for a short time."
+msgstr "Na krótki czas chroni przed atakami wręcz i strzałami."
+
+msgid "Repairs an item, lowering its maximum durability."
+msgstr "Naprawia przedmiot, obniżając jego maksymalną wytrzymałość."
+
+msgid "Recharges a staff, lowering its maximum charges."
+msgstr "Ładuje kostur, obniżając jego maksymalną liczbę ładunków."
+
+msgid "Disarms a trap on a door or chest."
+msgstr "Rozbraja pułapkę na drzwiach lub skrzyni."
+
+msgid "Summons a fire elemental that seeks out an enemy and explodes."
+msgstr "Przywołuje żywiołaka ognia, który odnajduje wroga i wybucha."
+
+msgid "Releases erratic sparks of lightning toward the target."
+msgstr "Uwalnia chaotyczne iskry elektryczne w stronę celu."
+
+msgid "Fires a holy bolt that damages only undead."
+msgstr "Wystrzeliwuje święty pocisk raniący tylko nieumarłych."
+
+msgid "Brings a dead player back to life."
+msgstr "Przywraca do życia poległego gracza."
+
+msgid "Lets you pick up items and use objects from a distance."
+msgstr "Pozwala podnosić przedmioty i używać obiektów na odległość."
+
+msgid "Restores another player's life."
+msgstr "Przywraca życie innemu graczowi."
+
+msgid "Fires a star of blood at the target."
+msgstr "Wystrzeliwuje w cel krwawą gwiazdę."
+
+msgid "Sends a spirit that removes a third of the target's life."
+msgstr "Wysyła ducha, który odbiera celowi jedną trzecią życia."
+
+msgid "Restores some of your mana."
+msgstr "Przywraca część many."
+
+msgid "Fully restores your mana."
+msgstr "W pełni przywraca manę."
+
+msgid "Produces a random spell effect."
+msgstr "Wywołuje losowy efekt czaru."
+
+msgid "Creates a wall of lightning at the target location."
+msgstr "Tworzy ścianę błyskawic we wskazanym miejscu."
+
+msgid "Releases fire in all directions around you."
+msgstr "Uwalnia ogień we wszystkich kierunkach wokół ciebie."
+
+msgid "Teleports you to the nearest stairs or exit."
+msgstr "Przenosi cię do najbliższych schodów lub wyjścia."
+
+msgid "Reflects part of the melee damage you take back at attackers."
+msgstr "Odbija w atakujących część otrzymanych obrażeń od ciosów wręcz."
+
+msgid "Drives a monster mad, making it attack other monsters."
+msgstr "Doprowadza potwora do szału, przez co atakuje inne potwory."
+
+msgid "Surrounds you with a ring of fire."
+msgstr "Otacza cię pierścieniem ognia."
+
+msgid "Marks items on the map for a while."
+msgstr "Przez pewien czas zaznacza przedmioty na mapie."
+
+msgid "Places a rune on the ground that releases fire when an enemy steps on it."
+msgstr "Umieszcza na ziemi runę, która uwalnia ogień, gdy nadepnie na nią wróg."
+
+msgid "Places a rune on the ground that releases lightning when an enemy steps on it."
+msgstr "Umieszcza na ziemi runę, która uwalnia błyskawicę, gdy nadepnie na nią wróg."
+
+msgid "Places a rune on the ground that releases lightning in all directions when an enemy steps on it."
+msgstr "Umieszcza na ziemi runę, która uwalnia błyskawice we wszystkich kierunkach, gdy nadepnie na nią wróg."
+
+msgid "Places a rune on the ground that releases fire in all directions when an enemy steps on it."
+msgstr "Umieszcza na ziemi runę, która uwalnia ogień we wszystkich kierunkach, gdy nadepnie na nią wróg."
+
+msgid "Places a rune on the ground that turns an enemy to stone when it steps on it."
+msgstr "Umieszcza na ziemi runę, która zamienia wroga w kamień, gdy na nią nadepnie."
+
 #: Source/panels/spell_book.cpp:105
 msgid "Unusable"
 msgstr "Nieprzydatny"

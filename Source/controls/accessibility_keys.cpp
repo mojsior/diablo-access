@@ -263,7 +263,7 @@ void SpeakSelectedSpeedbookSpell()
 {
 	for (const auto &spellListItem : GetSpellListItems()) {
 		if (spellListItem.isSelected) {
-			SpeakText(pgettext("spell", GetSpellData(spellListItem.id).sNameText), /*force=*/true);
+			SpeakText(GetSpellSpeechText(*MyPlayer, spellListItem.id, spellListItem.type), /*force=*/true);
 			return;
 		}
 	}
@@ -295,7 +295,7 @@ void SpellBookKeyPressed()
 	if (SpellbookFlag && MyPlayer != nullptr) {
 		const Player &player = *MyPlayer;
 		if (IsValidSpell(player._pRSpell)) {
-			SpeakText(pgettext("spell", GetSpellData(player._pRSpell).sNameText), /*force=*/true);
+			SpeakText(GetSpellSpeechText(player, player._pRSpell, player._pRSplType), /*force=*/true);
 		} else {
 			SpeakText(_("No spell selected."), /*force=*/true);
 		}

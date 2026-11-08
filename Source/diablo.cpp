@@ -655,7 +655,7 @@ void PressKey(SDL_Keycode vkey, uint16_t modState)
 				                                                                             : SpellType::Spell;
 				UpdateSpellTarget(*next);
 				RedrawEverything();
-				SpeakText(pgettext("spell", GetSpellData(*next).sNameText), /*force=*/true);
+				SpeakText(GetSpellSpeechText(*MyPlayer, *next, MyPlayer->_pRSplType), /*force=*/true);
 			}
 		} else if (invflag) {
 			InventoryMoveFromKeyboard({ AxisDirectionX_NONE, AxisDirectionY_UP });
@@ -688,7 +688,7 @@ void PressKey(SDL_Keycode vkey, uint16_t modState)
 				                                                                             : SpellType::Spell;
 				UpdateSpellTarget(*next);
 				RedrawEverything();
-				SpeakText(pgettext("spell", GetSpellData(*next).sNameText), /*force=*/true);
+				SpeakText(GetSpellSpeechText(*MyPlayer, *next, MyPlayer->_pRSplType), /*force=*/true);
 			}
 		} else if (invflag) {
 			InventoryMoveFromKeyboard({ AxisDirectionX_NONE, AxisDirectionY_DOWN });
@@ -729,7 +729,7 @@ void PressKey(SDL_Keycode vkey, uint16_t modState)
 					                                                                              : SpellType::Spell;
 					UpdateSpellTarget(*first);
 					RedrawEverything();
-					SpeakText(pgettext("spell", GetSpellData(*first).sNameText), /*force=*/true);
+					SpeakText(GetSpellSpeechText(*MyPlayer, *first, MyPlayer->_pRSplType), /*force=*/true);
 				}
 			}
 		} else if (invflag) {
@@ -756,7 +756,7 @@ void PressKey(SDL_Keycode vkey, uint16_t modState)
 					                                                                              : SpellType::Spell;
 					UpdateSpellTarget(*first);
 					RedrawEverything();
-					SpeakText(pgettext("spell", GetSpellData(*first).sNameText), /*force=*/true);
+					SpeakText(GetSpellSpeechText(*MyPlayer, *first, MyPlayer->_pRSplType), /*force=*/true);
 				}
 			}
 		} else if (invflag) {

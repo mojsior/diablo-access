@@ -19,6 +19,9 @@ void FreeSpellBook();
 void CheckSBook();
 void DrawSpellBook(const Surface &out);
 
+/** Builds the full text a screen reader speaks for a spell: name, type, stats, hotkey and description. */
+std::string GetSpellSpeechText(const Player &player, SpellID spell, SpellType type);
+
 std::vector<SpellID> GetSpellBookAvailableSpells(int tab, const Player &player);
 std::optional<SpellID> GetSpellBookFirstAvailableSpell(int tab, const Player &player);
 std::optional<SpellID> GetSpellBookAdjacentAvailableSpell(int tab, const Player &player, SpellID currentSpell, int delta);
